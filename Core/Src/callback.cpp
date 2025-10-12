@@ -9,7 +9,7 @@ extern TIM_HandleTypeDef htim6;
 uint8_t accel_buf[6];
 uint8_t gyro_buf[6];
 
-extern "C" void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 {
     if(htim->Instance == TIM6)
     {

@@ -69,7 +69,7 @@ void bmi088_accel_read_reg(uint8_t reg, uint8_t *rx_data, uint8_t length)
     BMI088_CS_GYRO_HIGH();
     BMI088_CS_ACCEL_LOW();
 
-    bmi088_write_byte(reg & 0x80);
+    bmi088_write_byte(reg | 0x80);
     bmi088_read_byte(&dummy_byte,1);
     bmi088_read_byte(rx_data, length);
 
@@ -93,7 +93,7 @@ void bmi088_gyro_read_reg(uint8_t reg, uint8_t *rx_data, uint8_t length)
     BMI088_CS_GYRO_LOW();
     BMI088_CS_ACCEL_HIGH();
 
-    bmi088_write_byte(reg & 0x80);
+    bmi088_write_byte(reg | 0x80);
     bmi088_read_byte(&dummy_byte,1);
     bmi088_read_byte(rx_data, length);
 
