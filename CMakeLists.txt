@@ -35,7 +35,9 @@ enable_language(C ASM)
 add_executable(${CMAKE_PROJECT_NAME}
         Core/Src/BMI088.cpp
         Core/Inc/bmi088.h
-        Core/Src/callback.cpp)
+        Core/Src/callback.cpp
+        Core/Src/IMU.cpp
+        Core/Inc/IMU.h)
 
 # Add STM32CubeMX generated sources
 add_subdirectory(cmake/stm32cubemx)

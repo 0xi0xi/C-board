@@ -26,6 +26,13 @@ void bmi088_init(void) {
     bmi088_write_reg(0x7D, 0x04); // Write 0x04 to ACC_PWR_CTRL(0x7D)
     HAL_Delay(1);
     BMI088_CS_ACCEL_HIGH();
+
+    // Switch GYRO to Normal Mode
+    BMI088_CS_GYRO_LOW();
+    HAL_Delay(1);
+    bmi088_write_reg(0x11, 0x00);  // GYRO_LPM1 = Normal mode
+    HAL_Delay(50);
+    BMI088_CS_GYRO_HIGH();
 }
 // 尝试完成 ↓
 void bmi088_write_byte(uint8_t tx_data) {
@@ -89,12 +96,10 @@ void bmi088_gyro_write_single_reg(uint8_t reg, uint8_t data)
 
 void bmi088_gyro_read_reg(uint8_t reg, uint8_t *rx_data, uint8_t length)
 {
-    uint8_t dummy_byte;
     BMI088_CS_GYRO_LOW();
     BMI088_CS_ACCEL_HIGH();
 
     bmi088_write_byte(reg | 0x80);
-    bmi088_read_byte(&dummy_byte,1);
     bmi088_read_byte(rx_data, length);
 
     BMI088_CS_GYRO_HIGH();
